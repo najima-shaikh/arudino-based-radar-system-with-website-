@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultrasonic Radar — Najima And Vaishnavi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse-dot" id="statusDot"></span>
+        <div>
+          <h1>ULTRASONIC RADAR SYSTEM</h1>
+          <p class="subtitle">Arduino HC-SR04 + Servo (15°–165°) • Emergency FormSubmit Alert</p>
+        </div>
+      </div>
+
+      <div class="connection-controls">
+        <span class="status-badge" id="statusBadge">DISCONNECTED</span>
+        <button class="btn btn-primary" id="connectBtn" type="button">Connect Arduino (USB)</button>
+        <button class="btn btn-secondary" id="demoBtn" type="button">Start Demo</button>
+        <button class="btn btn-danger hidden" id="disconnectBtn" type="button">Disconnect</button>
+      </div>
+    </header>
+
+    <!-- Emergency Banner -->
+    <div class="alert-banner hidden" id="alertBanner" role="alert">
+      <span class="alert-icon">⚠</span>
+      <span id="alertBannerText">EMERGENCY: OBSTACLE DETECTED IN FRONT!</span>
+    </div>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Radar Display (Matches Processing 1280x720) -->
+      <section class="radar-card">
+        <div class="radar-wrapper">
+          <canvas id="radarCanvas" width="1280" height="720"></canvas>
+        </div>
+        <div class="radar-stats">
+          <div class="stat-box">
+            <span class="stat-label">ANGLE</span>
+            <span class="stat-value" id="statAngle">0°</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DISTANCE</span>
+            <span class="stat-value" id="statDistance">-- cm</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">RANGE STATUS</span>
+            <span class="stat-value" id="statRange">Out of Range</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">EMAIL ALERTS SENT</span>
+            <span class="stat-value" id="statAlerts">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency & Alert Controls -->
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>EMERGENCY EMAIL (FORMSUBMIT.CO)</h2>
+          <p class="panel-note">
+            Jab bhi obstacle threshold ke andar aayega, automatically email jayega.
+            First time FormSubmit activation email ko inbox me verify karna zaroori hai.
+          </p>
+
+          <label class="field">
+            <span>Recipient Email</span>
+            <input type="email" id="alertEmail" value="najimashaikh267@gmail.com" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Obstacle Alert Distance: <strong id="thresholdLabel">25 cm</strong></span>
+              <input type="range" id="thresholdRange" min="5" max="40" value="25" />
+            </label>
+          </div>
+
+          <div class="field-row two-col">
+            <label class="field">
+              <span>Cooldown (sec)</span>
+              <input type="number" id="cooldownSec" min="5" max="300" value="20" />
+            </label>
+            <label class="field">
+              <span>Baud Rate</span>
+              <input type="number" id="baudRate" value="9600" readonly />
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="autoEmailToggle" checked />
+              <span>Auto Email on Obstacle</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="soundToggle" checked />
+              <span>Sound Alarm</span>
+            </label>
+          </div>
+
+          <div class="panel-actions">
+            <button class="btn btn-primary" id="testEmailBtn" type="button">Send Test Email</button>
+            <button class="btn btn-secondary" id="clearLogBtn" type="button">Clear Log</button>
+          </div>
+
+          <div class="cooldown-status" id="cooldownStatus">Ready to send emergency alert</div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-head">
+            <h2>EMERGENCY ALERT LOG</h2>
+            <span class="mini-tag" id="serialSourceTag">IDLE</span>
+          </div>
+          <ul class="alert-log" id="alertLog">
+            <li class="log-entry info">System initialized. Connect Arduino or click "Start Demo".</li>
+          </ul>
+        </section>
+
+        <section class="panel manual-panel">
+          <h2>MANUAL TEST</h2>
+          <p class="panel-note">Serial hardware ke bina obstacle test karne ke liye:</p>
+          <div class="field-row two-col">
+            <label class="field">
+              <span>Angle (15–165)</span>
+              <input type="number" id="manualAngle" min="15" max="165" value="90" />
+            </label>
+            <label class="field">
+              <span>Distance (cm)</span>
+              <input type="number" id="manualDistance" min="1" max="100" value="15" />
+            </label>
+          </div>
+          <button class="btn btn-danger full-width" id="simulateHitBtn" type="button">
+            Simulate Obstacle Hit
+          </button>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Najima And Vaishnavi • Arduino Radar (Trig: 8, Echo: 9, Servo: 10, Serial: 9600)</span>
+      <span>Powered by Web Serial API, Node.js &amp; FormSubmit.co</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

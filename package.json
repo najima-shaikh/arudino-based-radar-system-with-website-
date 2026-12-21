@@ -1,0 +1,12 @@
+{
+  "name": "ultrasonic-radar-alert",
+  "version": "1.0.0",
+  "description": "Static Ultrasonic Radar web app (Arduino HC-SR04 + Servo) with FormSubmit.co emergency email alerts and optional Node.js serial bridge.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "optionalDependencies": {
+    "serialport": "^12.0.0"
+  }
+}
